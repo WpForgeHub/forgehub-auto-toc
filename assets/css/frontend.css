@@ -1,0 +1,132 @@
+/* ForgeHub Auto TOC — Minimalist WCAG 2.1 AA Frontend Styles */
+:root {
+	--wpfh-toc-accent: #1d4ed8;
+	--wpfh-toc-bg: #f8fafc;
+	--wpfh-toc-border: #cbd5e1;
+	--wpfh-toc-text: #0f172a;
+	--wpfh-toc-muted: #334155;
+}
+
+.wpfh-toc {
+	background-color: var(--wpfh-toc-bg);
+	border: 1px solid var(--wpfh-toc-border);
+	border-radius: 10px;
+	padding: 18px 22px;
+	margin: 24px 0;
+	color: var(--wpfh-toc-text);
+	font-size: 0.95rem;
+	line-height: 1.55;
+}
+
+.wpfh-toc-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.wpfh-toc-title {
+	font-weight: 700;
+	font-size: 1.05rem;
+	color: var(--wpfh-toc-text);
+	letter-spacing: -0.01em;
+}
+
+.wpfh-toc-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	background: #ffffff;
+	color: var(--wpfh-toc-text);
+	border: 1px solid var(--wpfh-toc-border);
+	border-radius: 6px;
+	padding: 5px 11px;
+	font-size: 0.85rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.wpfh-toc-toggle:hover {
+	background: #e2e8f0;
+	border-color: #94a3b8;
+}
+
+.wpfh-toc-toggle:focus-visible,
+.wpfh-toc-link:focus-visible {
+	outline: 2px solid var(--wpfh-toc-accent);
+	outline-offset: 2px;
+}
+
+.wpfh-toc-toggle-chevron {
+	display: inline-block;
+	width: 7px;
+	height: 7px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg);
+	margin-top: -3px;
+	transition: transform 0.2s ease;
+}
+
+.wpfh-toc.is-collapsed .wpfh-toc-toggle-chevron {
+	transform: rotate(-45deg);
+	margin-top: 0;
+}
+
+.wpfh-toc-body {
+	margin-top: 14px;
+	padding-top: 12px;
+	border-top: 1px solid #e2e8f0;
+}
+
+.wpfh-toc-body[hidden] {
+	display: none;
+}
+
+.wpfh-toc-list {
+	margin: 0;
+	padding: 0 0 0 18px;
+}
+
+.wpfh-toc-list--none {
+	list-style: none;
+	padding-left: 0;
+}
+
+.wpfh-toc-list--disc {
+	list-style: disc;
+}
+
+.wpfh-toc-list--decimal {
+	list-style: decimal;
+}
+
+.wpfh-toc-item {
+	margin: 5px 0;
+}
+
+.wpfh-toc-depth-1 {
+	margin-left: 18px;
+	font-size: 0.92rem;
+}
+
+.wpfh-toc-depth-2 {
+	margin-left: 34px;
+	font-size: 0.89rem;
+}
+
+.wpfh-toc-link {
+	color: var(--wpfh-toc-accent);
+	text-decoration: none;
+	font-weight: 500;
+	display: inline-block;
+	padding: 2px 4px;
+	border-radius: 4px;
+	transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.wpfh-toc-link:hover {
+	text-decoration: underline;
+	background-color: rgba(29, 78, 216, 0.06);
+}

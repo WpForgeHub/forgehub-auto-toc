@@ -1,0 +1,37 @@
+# Copyright (C) 2026 WPForgeHub
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: ForgeHub Auto TOC 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wpforgehub.com\n"
+"POT-Creation-Date: 2026-11-27 05:20:00+0300\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2026-11-27 05:20:00+0300\n"
+"Last-Translator: WPForgeHub <support@wpforgehub.com>\n"
+"Language-Team: WPForgeHub <support@wpforgehub.com>\n"
+
+msgid "ForgeHub Auto TOC"
+msgstr ""
+
+msgid "Auto TOC"
+msgstr ""
+
+msgid "Table of Contents"
+msgstr ""
+
+msgid "Show"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Priority Support & Pro"
+msgstr ""
+
+msgid "Save Settings"
+msgstr ""

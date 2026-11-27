@@ -1,0 +1,85 @@
+/* ForgeHub Auto TOC — Admin Settings Styles (WCAG 2.1 AA) */
+.wpfh-toc-admin-wrap {
+	max-width: 920px;
+	margin-top: 20px;
+}
+
+.wpfh-toc-admin-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px;
+	background: #0f172a;
+	color: #f8fafc;
+	padding: 22px 26px;
+	border-radius: 10px;
+	margin-bottom: 20px;
+}
+
+.wpfh-toc-admin-header h1 {
+	color: #ffffff;
+	margin: 0 0 6px 0;
+	padding: 0;
+	font-size: 1.5rem;
+}
+
+.wpfh-toc-admin-subtitle {
+	color: #cbd5e1;
+	margin: 0;
+	font-size: 0.94rem;
+}
+
+.wpfh-toc-version-badge {
+	display: inline-block;
+	background: #1d4ed8;
+	color: #ffffff;
+	padding: 4px 12px;
+	border-radius: 999px;
+	font-weight: 600;
+	font-size: 0.82rem;
+	white-space: nowrap;
+}
+
+.wpfh-toc-card {
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 10px;
+	padding: 20px 24px;
+	margin-bottom: 18px;
+}
+
+.wpfh-toc-card--pro {
+	border-left: 4px solid #1d4ed8;
+}
+
+.wpfh-toc-card h2 {
+	margin: 0 0 12px 0;
+	padding-bottom: 10px;
+	border-bottom: 1px solid #e2e8f0;
+	color: #0f172a;
+	font-size: 1.12rem;
+}
+
+.wpfh-toc-checkbox-group {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+.wpfh-toc-checkbox-group label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: #0f172a;
+}
+
+.wpfh-toc-calm-footer {
+	color: #334155;
+	font-size: 0.9rem;
+	margin-top: 14px;
+}
+
+.wpfh-toc-calm-footer a {
+	color: #1d4ed8;
+	font-weight: 600;
+}
