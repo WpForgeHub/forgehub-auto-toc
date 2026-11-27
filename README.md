@@ -31,6 +31,14 @@ Automatic Table of Contents from H2-H4 headings with before-first-H2 auto-insert
 | Hierarchical numbering (`1.1.1`) & icon themes | — | ✅ |
 | Priority support & automatic updates | — | ✅ |
 
+---
+
+## 📸 Admin Preview
+
+<p align="center">
+  <img src="assets/screenshot-1.png" alt="ForgeHub Auto TOC WordPress Admin Settings" width="100%" />
+</p>
+
 ## Installation
 
 1. Download the latest Free release ZIP from [GitHub Releases](https://github.com/WpForgeHub/forgehub-auto-toc/releases/latest).
@@ -42,3 +50,11 @@ Automatic Table of Contents from H2-H4 headings with before-first-H2 auto-insert
 - **Product Page & Optional Pro:** [https://wpforgehub.com/product/auto-toc/](https://wpforgehub.com/product/auto-toc/)
 - **Pricing & Priority Support:** [https://wpforgehub.com/product/auto-toc/#pricing](https://wpforgehub.com/product/auto-toc/#pricing)
 - **Author:** [WPForgeHub](https://wpforgehub.com)
+
+---
+
+## 🔗 Links & Resources
+
+- **Plugin Page:** [https://wpforgehub.com/product/auto-toc/](https://wpforgehub.com/product/auto-toc/)
+- **Documentation & Help:** [wpforgehub.com/docs](https://wpforgehub.com/docs/)
+- **More Free WordPress Plugins:** [wpforgehub.com](https://wpforgehub.com/#products)
