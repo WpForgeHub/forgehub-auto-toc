@@ -33,8 +33,67 @@ class WPFH_TOC_Pro {
 
 		add_filter( 'wpfh_toc_enabled_post_types', array( $this, 'filter_post_types' ), 10, 2 );
 		add_filter( 'wpfh_toc_theme_style', array( $this, 'filter_theme_style' ), 10, 2 );
+		add_filter( 'wpfh_toc_header_meta', array( $this, 'filter_header_meta' ), 10, 2 );
 		add_action( 'wp_enqueue_scripts', array( $this, 'register_pro_assets' ) );
 		add_action( 'wp_footer', array( $this, 'render_pro_overlays' ), 5 );
+	}
+
+	/**
+	 * Calculate estimated reading time in minutes for the current singular post.
+	 *
+	 * @param int $wpm Words per minute.
+	 * @return int
+	 */
+	public function get_estimated_reading_minutes( $wpm = 200 ) {
+		$post_id = get_the_ID();
+		if ( ! $post_id ) {
+			return 0;
+		}
+		$raw_content = (string) get_post_field( 'post_content', $post_id );
+		$plain_text  = trim( wp_strip_all_tags( strip_shortcodes( $raw_content ) ) );
+		if ( '' === $plain_text ) {
+			return 0;
+		}
+		$words = str_word_count( $plain_text );
+		$wpm   = max( 100, min( 400, (int) $wpm ) );
+		return max( 1, (int) ceil( $words / $wpm ) );
+	}
+
+	/**
+	 * Render estimated reading time badge markup.
+	 *
+	 * @return string
+	 */
+	public function get_reading_time_badge_html() {
+		$pro = WPFH_TOC_Settings::get_pro();
+		if ( empty( $pro['reading_time'] ) ) {
+			return '';
+		}
+		$minutes = $this->get_estimated_reading_minutes( isset( $pro['reading_wpm'] ) ? (int) $pro['reading_wpm'] : 200 );
+		if ( $minutes < 1 ) {
+			return '';
+		}
+		$label = sprintf(
+			/* translators: %d: estimated reading time in minutes. */
+			_n( '%d min read', '%d min read', $minutes, 'forgehub-auto-toc' ),
+			$minutes
+		);
+		return '<span class="wpfh-toc-reading-time" aria-label="' . esc_attr( $label ) . '">' . esc_html( $label ) . '</span>';
+	}
+
+	/**
+	 * Append estimated reading time badge to inline TOC header.
+	 *
+	 * @param string $meta_html Existing header meta HTML.
+	 * @param array  $settings  Free settings.
+	 * @return string
+	 */
+	public function filter_header_meta( $meta_html, $settings ) {
+		$badge = $this->get_reading_time_badge_html();
+		if ( '' !== $badge ) {
+			$meta_html .= $badge;
+		}
+		return $meta_html;
 	}
 
 	/**
@@ -131,21 +190,39 @@ class WPFH_TOC_Pro {
 			);
 		}
 
+		$theme_style   = ! empty( $pro['theme_style'] ) ? $pro['theme_style'] : 'hierarchical';
+		$list_html     = WPFH_TOC_Parser::render_list( $headings, $settings['list_style'], $theme_style );
+		$title_text    = ! empty( $settings['title'] ) ? $settings['title'] : __( 'Table of Contents', 'forgehub-auto-toc' );
+		$reading_badge = $this->get_reading_time_badge_html();
+		$side          = 'left' === $pro['sidebar_position'] ? 'left' : 'right';
+
 		if ( ! empty( $pro['sticky_sidebar'] ) ) {
-			$side        = 'left' === $pro['sidebar_position'] ? 'left' : 'right';
-			$top_offset  = max( 16, min( 300, (int) $pro['sidebar_top_offset'] ) );
-			$theme_style = ! empty( $pro['theme_style'] ) ? $pro['theme_style'] : 'hierarchical';
-			$list_html   = WPFH_TOC_Parser::render_list( $headings, $settings['list_style'], $theme_style );
-			$title_text  = ! empty( $settings['title'] ) ? $settings['title'] : __( 'Table of Contents', 'forgehub-auto-toc' );
+			$top_offset = max( 16, min( 300, (int) $pro['sidebar_top_offset'] ) );
 
 			printf(
-				'<aside class="wpfh-toc-sticky wpfh-toc-sticky--%1$s wpfh-toc--%2$s" aria-label="%3$s" data-wpfh-toc="sticky" style="top:%4$dpx;"><div class="wpfh-toc-sticky-header"><span class="wpfh-toc-sticky-title">%5$s</span><button type="button" class="wpfh-toc-sticky-close" aria-expanded="true" aria-label="%6$s">&times;</button></div><div class="wpfh-toc-sticky-body">%7$s</div></aside>',
+				'<aside class="wpfh-toc-sticky wpfh-toc-sticky--%1$s wpfh-toc--%2$s" aria-label="%3$s" data-wpfh-toc="sticky" style="top:%4$dpx;"><div class="wpfh-toc-sticky-header"><span class="wpfh-toc-sticky-title">%5$s</span>%6$s<button type="button" class="wpfh-toc-sticky-close" aria-expanded="true" aria-label="%7$s">&times;</button></div><div class="wpfh-toc-sticky-body">%8$s</div></aside>',
 				esc_attr( $side ),
 				esc_attr( sanitize_html_class( $theme_style ) ),
 				esc_attr( $title_text ),
 				(int) $top_offset,
 				esc_html( $title_text ),
+				wp_kses_post( $reading_badge ),
 				esc_attr__( 'Collapse floating Table of Contents', 'forgehub-auto-toc' ),
+				wp_kses_post( $list_html )
+			);
+		}
+
+		if ( ! empty( $pro['floating_mobile_toc'] ) ) {
+			printf(
+				'<button type="button" class="wpfh-toc-mobile-fab wpfh-toc-mobile-fab--%1$s" aria-expanded="false" aria-controls="wpfh-toc-mobile-drawer" aria-label="%2$s" data-wpfh-toc="mobile-fab">%3$s</button><aside id="wpfh-toc-mobile-drawer" class="wpfh-toc-mobile-drawer wpfh-toc-mobile-drawer--%1$s wpfh-toc--%4$s" aria-label="%5$s" data-wpfh-toc="mobile-drawer" hidden><div class="wpfh-toc-sticky-header"><span class="wpfh-toc-sticky-title">%6$s</span>%7$s<button type="button" class="wpfh-toc-mobile-close" aria-label="%8$s">&times;</button></div><div class="wpfh-toc-sticky-body">%9$s</div></aside>',
+				esc_attr( $side ),
+				esc_attr__( 'Open Table of Contents', 'forgehub-auto-toc' ),
+				esc_html__( 'Contents', 'forgehub-auto-toc' ),
+				esc_attr( sanitize_html_class( $theme_style ) ),
+				esc_attr( $title_text ),
+				esc_html( $title_text ),
+				wp_kses_post( $reading_badge ),
+				esc_attr__( 'Close Table of Contents', 'forgehub-auto-toc' ),
 				wp_kses_post( $list_html )
 			);
 		}
@@ -195,6 +272,28 @@ class WPFH_TOC_Pro {
 							<input type="checkbox" id="wpfh_toc_scroll_spy" name="wpfh_toc_pro_settings[scroll_spy]" value="1" <?php checked( ! empty( $pro['scroll_spy'] ) ); ?> />
 							<?php esc_html_e( 'Highlight the currently visible section heading as the reader scrolls', 'forgehub-auto-toc' ); ?>
 						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Floating Mobile TOC Button', 'forgehub-auto-toc' ); ?></th>
+					<td>
+						<label for="wpfh_toc_floating_mobile_toc">
+							<input type="checkbox" id="wpfh_toc_floating_mobile_toc" name="wpfh_toc_pro_settings[floating_mobile_toc]" value="1" <?php checked( ! empty( $pro['floating_mobile_toc'] ) ); ?> />
+							<?php esc_html_e( 'Display a floating Table of Contents button and drawer on mobile and tablet screens', 'forgehub-auto-toc' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Estimated Reading Time', 'forgehub-auto-toc' ); ?></th>
+					<td>
+						<label for="wpfh_toc_reading_time">
+							<input type="checkbox" id="wpfh_toc_reading_time" name="wpfh_toc_pro_settings[reading_time]" value="1" <?php checked( ! empty( $pro['reading_time'] ) ); ?> />
+							<?php esc_html_e( 'Show estimated reading time badge in the Table of Contents header', 'forgehub-auto-toc' ); ?>
+						</label>
+						<div style="margin-top:8px;">
+							<label for="wpfh_toc_reading_wpm"><?php esc_html_e( 'Reading speed:', 'forgehub-auto-toc' ); ?></label>
+							<input type="number" id="wpfh_toc_reading_wpm" name="wpfh_toc_pro_settings[reading_wpm]" value="<?php echo esc_attr( (string) $pro['reading_wpm'] ); ?>" min="100" max="400" class="small-text" /> <?php esc_html_e( 'words/min', 'forgehub-auto-toc' ); ?>
+						</div>
 					</td>
 				</tr>
 				<tr>

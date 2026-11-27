@@ -147,9 +147,12 @@ class WPFH_TOC_Settings {
 	public static function get_pro_defaults() {
 		return array(
 			'sticky_sidebar'       => 1,
+			'floating_mobile_toc'  => 1,
 			'sidebar_position'     => 'right',
 			'sidebar_top_offset'   => 96,
 			'scroll_spy'           => 1,
+			'reading_time'         => 1,
+			'reading_wpm'          => 200,
 			'reading_progress'     => 1,
 			'progress_position'    => 'top',
 			'progress_height'      => 4,
@@ -229,16 +232,26 @@ class WPFH_TOC_Settings {
 			}
 		}
 
+		$reading_wpm = isset( $input['reading_wpm'] ) ? absint( $input['reading_wpm'] ) : $defaults['reading_wpm'];
+		if ( $reading_wpm < 100 ) {
+			$reading_wpm = 100;
+		} elseif ( $reading_wpm > 400 ) {
+			$reading_wpm = 400;
+		}
+
 		return array(
-			'sticky_sidebar'     => ! empty( $input['sticky_sidebar'] ) ? 1 : 0,
-			'sidebar_position'   => $sidebar_pos,
-			'sidebar_top_offset' => $top_offset,
-			'scroll_spy'         => ! empty( $input['scroll_spy'] ) ? 1 : 0,
-			'reading_progress'   => ! empty( $input['reading_progress'] ) ? 1 : 0,
-			'progress_position'  => $progress_pos,
-			'progress_height'    => $progress_height,
-			'custom_post_types'  => array_values( array_unique( $cpts ) ),
-			'theme_style'        => $theme_style,
+			'sticky_sidebar'      => ! empty( $input['sticky_sidebar'] ) ? 1 : 0,
+			'floating_mobile_toc' => ! empty( $input['floating_mobile_toc'] ) ? 1 : 0,
+			'sidebar_position'    => $sidebar_pos,
+			'sidebar_top_offset'  => $top_offset,
+			'scroll_spy'          => ! empty( $input['scroll_spy'] ) ? 1 : 0,
+			'reading_time'        => ! empty( $input['reading_time'] ) ? 1 : 0,
+			'reading_wpm'         => $reading_wpm,
+			'reading_progress'    => ! empty( $input['reading_progress'] ) ? 1 : 0,
+			'progress_position'   => $progress_pos,
+			'progress_height'     => $progress_height,
+			'custom_post_types'   => array_values( array_unique( $cpts ) ),
+			'theme_style'         => $theme_style,
 		);
 	}
 }

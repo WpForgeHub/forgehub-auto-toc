@@ -4,7 +4,7 @@ Tags: table of contents, toc, headings, smooth scroll, seo
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,7 +26,8 @@ Long-form guides and tutorials perform better in search engines and keep readers
 
 ### Pro Features (Separate Commercial Plugin)
 Need sticky sidebar navigation, scroll-spy highlighting, reading progress tracking, and custom post types? The separate commercial Pro edition is available at [WPForgeHub](https://wpforgehub.com/product/auto-toc/#pricing) and is not bundled in this free plugin:
-* **Sticky / Floating Sidebar TOC**: Keeps a floating Table of Contents visible beside long-form articles on desktop screens (left or right side, configurable offset).
+* **Sticky / Floating Sidebar & Mobile TOC**: Keeps a floating Table of Contents visible beside long-form articles on desktop screens (left or right side, configurable offset) plus a floating mobile TOC button and drawer on small screens.
+* **Estimated Reading Time Indicator**: Displays an automatic reading time badge calculated from post word count with configurable words-per-minute speed.
 * **Scroll-Spy Active Heading Highlight**: Highlights the currently visible section heading in real time with `aria-current="location"` as readers scroll.
 * **Reading Progress Bar**: Displays a customizable top or bottom reading progress indicator across the viewport.
 * **Custom Post Types (CPT)**: Enable automatic TOC on any public custom post type such as documentation, products, or tutorials.
@@ -57,6 +58,10 @@ In the separate Pro edition, a lightweight floating sidebar TOC and reading prog
 1. ForgeHub Auto TOC settings page with heading level selection, insert position, collapsible options, and shortcode reference.
 
 == Changelog ==
+
+= 1.1.0 =
+* Feature (Pro): Added floating mobile Table of Contents button and accessible slide-up drawer for screens under 1200px.
+* Feature (Pro): Added estimated reading time indicator badge in the inline, sticky sidebar, and mobile TOC headers with configurable words-per-minute setting.
 
 = 1.0.0 =
 * Initial stable release with automatic H2-H4 heading parsing, before-first-H2 auto-insert, `[forgehub_toc]` shortcode, smooth scroll with offset, WCAG 2.1 AA collapsible UI, per-post disable metabox, and Pro sticky sidebar TOC, scroll-spy, reading progress bar, custom post types, and hierarchical/icon themes.

@@ -2,7 +2,7 @@
 
 # ForgeHub Auto TOC
 
-![Version](https://img.shields.io/badge/version-1.0.0-38bdf8)
+![Version](https://img.shields.io/badge/version-1.1.0-38bdf8)
 ![License](https://img.shields.io/badge/license-GPLv2%20or%20later-blue)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4)
 ![WordPress](https://img.shields.io/badge/WordPress-6.2%2B-21759b)
@@ -23,7 +23,8 @@ Automatic Table of Contents from H2-H4 headings with before-first-H2 auto-insert
 | Smooth scroll with configurable sticky-header offset | ✅ | ✅ |
 | Collapsible WCAG 2.1 AA semantic `<nav>` UI | ✅ | ✅ |
 | Per-post disable metabox & conditional asset loading | ✅ | ✅ |
-| Sticky / floating sidebar TOC (left or right) | — | ✅ |
+| Sticky / floating sidebar TOC (desktop) & floating mobile TOC button | — | ✅ |
+| Estimated reading time indicator (configurable WPM) | — | ✅ |
 | Scroll-spy active heading highlight (`aria-current`) | — | ✅ |
 | Reading progress bar (top or bottom) | — | ✅ |
 | Custom Post Types (CPT) support | — | ✅ |

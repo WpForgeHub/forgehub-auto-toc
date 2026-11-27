@@ -3,7 +3,7 @@
  * Plugin Name:       ForgeHub Auto TOC
  * Plugin URI:        https://wpforgehub.com/product/auto-toc/
  * Description:       Automatic Table of Contents from H2-H4 headings with [forgehub_toc] shortcode, smooth scroll, WCAG 2.1 AA collapsible UI, and optional Pro sticky sidebar.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            WPForgeHub
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WPFH_TOC_VERSION', '1.0.0' );
+define( 'WPFH_TOC_VERSION', '1.1.0' );
 define( 'WPFH_TOC_FILE', __FILE__ );
 define( 'WPFH_TOC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WPFH_TOC_URL', plugin_dir_url( __FILE__ ) );

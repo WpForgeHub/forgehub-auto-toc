@@ -265,12 +265,14 @@ class WPFH_TOC_Frontend {
 		}
 
 		$body_hidden = $is_collapsed ? ' hidden' : '';
+		$header_meta = apply_filters( 'wpfh_toc_header_meta', '', $settings );
 
 		return sprintf(
-			'<nav class="%1$s" aria-label="%2$s" data-wpfh-toc="inline"><div class="wpfh-toc-header"><span class="wpfh-toc-title">%3$s</span>%4$s</div><div id="%5$s" class="wpfh-toc-body"%6$s>%7$s</div></nav>',
+			'<nav class="%1$s" aria-label="%2$s" data-wpfh-toc="inline"><div class="wpfh-toc-header"><span class="wpfh-toc-title">%3$s</span>%4$s%5$s</div><div id="%6$s" class="wpfh-toc-body"%7$s>%8$s</div></nav>',
 			esc_attr( implode( ' ', array_unique( $extra_classes ) ) ),
 			esc_attr( $title_text ),
 			esc_html( $title_text ),
+			wp_kses_post( $header_meta ),
 			$toggle_html,
 			esc_attr( $list_id ),
 			$body_hidden,
